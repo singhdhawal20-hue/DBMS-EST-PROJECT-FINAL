@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stockify</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-boxes"></i>
+                <span>Stockify</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-section="dashboard"><i class="fas fa-chart-line"></i> Dashboard</li>
+                <li data-section="products"><i class="fas fa-box"></i> Products</li>
+                <li data-section="suppliers"><i class="fas fa-truck"></i> Suppliers</li>
+                <li data-section="purchases"><i class="fas fa-shopping-cart"></i> Purchases</li>
+                <li data-section="sales"><i class="fas fa-cash-register"></i> Sales</li>
+                <li data-section="discounts"><i class="fas fa-tags"></i> Discounts</li>
+                <li data-section="reports"><i class="fas fa-file-alt"></i> Reports</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <h1 id="section-title">Dashboard</h1>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-box-open"></i>
+                        <div class="stat-info">
+                            <h3>Total Products</h3>
+                            <p id="stat-products">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-tie"></i>
+                        <div class="stat-info">
+                            <h3>Suppliers</h3>
+                            <p id="stat-suppliers">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div class="stat-info">
+                            <h3>Total Revenue</h3>
+                            <p id="stat-revenue">$0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <h3>Low Stock Items</h3>
+                            <p id="stat-low-stock">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <h2>Recent Audit Logs</h2>
+                    <div class="table-container">
+                        <table id="recent-audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products-section" class="content-section" style="display:none;">
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="openModal('productModal')">Add New Product</button>
+                </div>
+                <div class="table-container">
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Unit Price</th>
+                                <th>Stock</th>
+                                <th>Reorder Level</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Suppliers Section -->
+            <section id="suppliers-section" class="content-section" style="display:none;">
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="openModal('supplierModal')">Add New Supplier</button>
+                </div>
+                <div class="table-container">
+                    <table id="suppliers-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Contact</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Purchases Section -->
+            <section id="purchases-section" class="content-section" style="display:none;">
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="openModal('purchaseModal')">Record Purchase</button>
+                </div>
+                <div class="table-container">
+                    <table id="purchases-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product</th>
+                                <th>Supplier</th>
+                                <th>Qty</th>
+                                <th>Cost</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sales Section -->
+            <section id="sales-section" class="content-section" style="display:none;">
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="openModal('saleModal')">Record Sale</button>
+                </div>
+                <div class="table-container">
+                    <table id="sales-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product</th>
+                                <th>Customer</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Discounts Section -->
+            <section id="discounts-section" class="content-section" style="display:none;">
+                <div class="action-bar">
+                    <button class="btn-primary" onclick="openModal('discountModal')">Add Discount</button>
+                </div>
+                <div class="table-container">
+                    <table id="discounts-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product</th>
+                                <th>Supplier</th>
+                                <th>%</th>
+                                <th>Start</th>
+                                <th>End</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="content-section" style="display:none;">
+                <div class="report-box">
+                    <h2>Low Stock Report</h2>
+                    <div class="table-container">
+                        <table id="low-stock-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Current Stock</th>
+                                    <th>Reorder Level</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <h2>Add New Product</h2>
+            <form id="productForm">
+                <input type="text" id="p_name" placeholder="Product Name" required>
+                <textarea id="p_desc" placeholder="Description"></textarea>
+                <input type="number" step="0.01" id="p_price" placeholder="Unit Price" required>
+                <input type="number" id="p_reorder" placeholder="Reorder Level" value="10">
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('productModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="supplierModal" class="modal">
+        <div class="modal-content">
+            <h2>Add New Supplier</h2>
+            <form id="supplierForm">
+                <input type="text" id="s_name" placeholder="Supplier Name" required>
+                <input type="text" id="s_contact" placeholder="Contact Person">
+                <input type="text" id="s_phone" placeholder="Phone">
+                <input type="email" id="s_email" placeholder="Email">
+                <textarea id="s_address" placeholder="Address"></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('supplierModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Supplier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <h2>Record Purchase</h2>
+            <form id="purchaseForm">
+                <select id="pur_product" required><option value="">Select Product</option></select>
+                <select id="pur_supplier" required><option value="">Select Supplier</option></select>
+                <input type="number" id="pur_qty" placeholder="Quantity" required>
+                <input type="number" step="0.01" id="pur_cost" placeholder="Unit Cost" required>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('purchaseModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Record Purchase</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="saleModal" class="modal">
+        <div class="modal-content">
+            <h2>Record Sale</h2>
+            <form id="saleForm">
+                <select id="sale_product" required><option value="">Select Product</option></select>
+                <input type="text" id="sale_customer" placeholder="Customer Name" required>
+                <input type="number" id="sale_qty" placeholder="Quantity" required>
+                <input type="number" step="0.01" id="sale_price" placeholder="Unit Price" required>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('saleModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Process Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="discountModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Discount Offer</h2>
+            <form id="discountForm">
+                <select id="disc_product" required><option value="">Select Product</option></select>
+                <select id="disc_supplier" required><option value="">Select Supplier</option></select>
+                <input type="number" step="0.01" id="disc_percent" placeholder="Discount Percentage" required>
+                <label>Start Date</label>
+                <input type="date" id="disc_start" required>
+                <label>End Date</label>
+                <input type="date" id="disc_end" required>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('discountModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Discount</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="supplierCatalogModal" class="modal">
+        <div class="modal-content" style="width: 800px;">
+            <h2 id="catalog-supplier-name">Supplier Catalog</h2>
+            <div class="table-container">
+                <table id="supplier-catalog-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Base Price</th>
+                            <th>Current Price</th>
+                            <th>Stock Left</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <button type="button" class="btn-primary" onclick="openAddToCatalogModal()">Add to Catalog</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('supplierCatalogModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addToCatalogModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Product to Catalog</h2>
+            <form id="addToCatalogForm">
+                <label>Select Product</label>
+                <select id="cat_product" required>
+                    <option value="">Select Product</option>
+                </select>
+                <label>Base Price ($)</label>
+                <input type="number" step="0.01" id="cat_base_price" placeholder="Base Price" required>
+                <label>Supplier Stock</label>
+                <input type="number" id="cat_stock" placeholder="Supplier Stock Quantity" required>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addToCatalogModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
